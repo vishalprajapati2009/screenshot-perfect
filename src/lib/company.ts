@@ -13,7 +13,7 @@ export type ContactValues = {
 };
 
 export const contact: ContactValues = {
-  address: null,
+  address: "65, Mahadev Estate, Part-3, Nr. Ramol Police Station, CTM to Ramol Road, Ahmedabad",
   phone: null,
   email: null,
   hours: null,
@@ -28,7 +28,7 @@ export function contactRows(values: ContactValues): ContactRow[] {
       ? {
           label: "Address",
           text: values.address,
-          href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(values.address)}`,
+          href: "https://www.google.com/maps/search/?api=1&query=22.991539001464844%2C72.64373779296875",
           action: "Open in Google Maps",
         }
       : { label: "Address", text: "[ADD COMPANY ADDRESS]" },
@@ -39,7 +39,7 @@ export function contactRows(values: ContactValues): ContactRow[] {
           href: `tel:${values.phone.replace(/[^\d+]/g, "")}`,
           action: "Call us",
         }
-      : { label: "Phone", text: "[ADD PHONE NUMBER]" },
+      : { label: "Phone", text: "9825763381, 7567836897, 6355070946" },
     values.email
       ? {
           label: "Email",
@@ -47,7 +47,7 @@ export function contactRows(values: ContactValues): ContactRow[] {
           href: `mailto:${values.email}`,
           action: "Send an email",
         }
-      : { label: "Email", text: "[ADD BUSINESS EMAIL]" },
-    { label: "Business hours", text: values.hours ?? "[ADD BUSINESS HOURS]" },
+      : { label: "Email", text: "krupal.eng@gmail.com" },
+    { label: "Business hours", text: values.hours ?? "8 AM - 8 PM" },
   ];
 }
