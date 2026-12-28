@@ -1,0 +1,65 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
+
+import { PageHeader } from "@/components/site/sections";
+import { Button } from "@/components/ui/button";
+import { company, contact, contactRows } from "@/lib/company";
+import { seo } from "@/lib/seo";
+
+export const Route = createFileRoute("/contact")({
+  head: () =>
+    seo(
+      "Contact Us | Krupal Engineering",
+      "Contact Krupal Engineering about precision-machined components for your application.",
+    ),
+  component: Contact,
+});
+
+const ICONS = [MapPin, Phone, Mail, Clock];
+
+function Contact() {
+  return (
+    <>
+      <PageHeader title="Talk to us about your component.">
+        Get in touch about a product in the catalogue or a part for your own machine.
+      </PageHeader>
+      <section className="shell grid gap-14 py-20 md:py-28 lg:grid-cols-[1fr_1.7fr] lg:gap-24">
+        <div>
+          <h2 className="text-3xl font-semibold">{company.name}</h2>
+          <p className="mt-5 leading-relaxed text-muted-foreground">{company.tagline}</p>
+          <Button asChild variant="outline" size="xl" className="mt-9">
+            <Link to="/products">Explore Products</Link>
+          </Button>
+        </div>
+        <address className="not-italic">
+          <dl className="grid border-t border-l border-border sm:grid-cols-2">
+            {contactRows(contact).map((row, i) => {
+              const Icon = ICONS[i] ?? MapPin;
+              return (
+                <div key={row.label} className="border-r border-b border-border bg-card p-7 md:p-9">
+                  <dt className="flex items-center gap-3 text-muted-foreground">
+                    <Icon aria-hidden="true" className="size-5 text-signal" />
+                    {row.label}
+                  </dt>
+                  <dd className="mt-6 font-display text-lg leading-relaxed font-medium break-words whitespace-pre-line">
+                    {row.text}
+                    {row.href && (
+                      <a
+                        href={row.href}
+                        {...(row.label === "Address" && { target: "_blank", rel: "noreferrer" })}
+                        className="mt-4 flex items-center gap-2 font-sans text-sm font-semibold text-signal hover:underline"
+                      >
+                        {row.action}
+                        <ArrowUpRight className="size-4" />
+                      </a>
+                    )}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        </address>
+      </section>
+    </>
+  );
+}

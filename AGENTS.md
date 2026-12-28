@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Admin access is the `admin_emails` table checked by `public.is_admin()` in every write policy, because access must never depend on the page guard or on user-editable profile data.
+- Public pages read through server functions with the signed-out client, so unpublished products can never leak through a privileged read.
+- Product photographs live in a private bucket and are served by `/api/public/photos/*` with visitor access, because the workspace blocks public buckets.
+- `/admin` uses the browser client directly under row-level security; keep those calls in `src/lib/admin.ts`.

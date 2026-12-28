@@ -1,23 +1,183 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Drawing } from "@/components/site/drawing";
+import { ProductCard } from "@/components/site/product-card";
+import { ContactCta, Loading, LoadError, NotFound } from "@/components/site/sections";
+import { Button } from "@/components/ui/button";
+import { catalogueQuery } from "@/lib/catalogue-queries";
+import { company } from "@/lib/company";
+import { seo } from "@/lib/seo";
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => seo("Krupal Engineering | CNC and VMC Precision Machining", company.positioning),
+  loader: ({ context }) => context.queryClient.ensureQueryData(catalogueQuery),
+  pendingComponent: Loading,
+  errorComponent: LoadError,
+  notFoundComponent: NotFound,
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
+  const { data } = useSuspenseQuery(catalogueQuery);
+  const featured = data.products.filter((p) => p.is_featured).slice(0, 4);
+  const categoryName = (id: string) => data.categories.find((c) => c.id === id)?.name ?? "";
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <section className="relative overflow-hidden bg-ink">
+        <div className="shell relative z-10 pt-16 pb-12 md:pt-24 lg:flex lg:min-h-[44rem] lg:flex-col lg:justify-center lg:py-24">
+          <p className="font-display text-base font-medium text-signal md:text-lg">
+            {company.tagline}
+          </p>
+          <h1 className="mt-6 max-w-3xl text-[2.75rem] leading-[1.03] font-semibold sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+            Precision in Every Component.
+          </h1>
+          <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground">
+            {company.positioning}
+          </p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Button asChild size="xl">
+              <Link to="/products">Explore Products</Link>
+            </Button>
+            <Button asChild size="xl" variant="outline">
+              <Link to="/contact">Contact Us</Link>
+            </Button>
+          </div>
+        </div>
+        <div className="h-64 overflow-hidden sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[54%]">
+          <Drawing className="mx-auto w-[130%] max-w-none -translate-x-[8%] lg:absolute lg:top-1/2 lg:left-[14%] lg:w-[52rem] lg:translate-x-0 lg:-translate-y-1/2" />
+        </div>
+      </section>
+
+      <section className="border-t border-border">
+        <div className="shell grid gap-10 py-20 md:py-32 lg:grid-cols-[1.5fr_1fr] lg:gap-24">
+          <h2 className="text-3xl leading-[1.2] font-medium md:text-[2.75rem]">
+            We machine components for equipment where fit, alignment and repeatability matter.
+          </h2>
+          <div className="lg:pt-3">
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              Krupal Engineering works with CNC and VMC machining to produce parts for liquid
+              filling, labeling and other specialised industrial machines.
+            </p>
+            <Link
+              to="/about"
+              className="group mt-8 inline-flex items-center gap-2 font-semibold hover:text-signal"
+            >
+              About Krupal Engineering
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-card" aria-labelledby="categories">
+        <div className="shell py-20 md:py-28">
+          <h2 id="categories" className="text-3xl font-semibold md:text-5xl">
+            Product categories
+          </h2>
+          <ul className="mt-12 border-t border-border">
+            {data.categories.map((category) => (
+              <li key={category.id} className="border-b border-border">
+                <Link
+                  to="/products"
+                  search={{ category: category.slug }}
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2 py-8 lg:grid-cols-[1.2fr_1fr_auto]"
+                >
+                  <h3 className="text-xl font-medium transition-colors group-hover:text-signal md:text-2xl">
+                    {category.name}
+                  </h3>
+                  <p className="col-start-1 text-muted-foreground lg:col-start-2">
+                    {category.description}
+                  </p>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="col-start-2 row-span-2 row-start-1 size-6 text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-signal lg:col-start-3 lg:row-span-1"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {featured.length > 0 && (
+        <section className="border-t border-border" aria-labelledby="featured">
+          <div className="shell py-20 md:py-28">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <h2 id="featured" className="text-3xl font-semibold md:text-5xl">
+                Featured products
+              </h2>
+              <Button asChild variant="outline" size="lg">
+                <Link to="/products">View all products</Link>
+              </Button>
+            </div>
+            <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {featured.map((product) => (
+                <li key={product.id}>
+                  <ProductCard product={product} categoryName={categoryName(product.category_id)} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <section className="bg-steel text-steel-foreground">
+        <div className="shell py-20 md:py-28">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-24">
+            <div>
+              <h2 className="text-3xl leading-tight font-semibold md:text-5xl">
+                Manufacturing capabilities
+              </h2>
+              <Link
+                to="/capabilities"
+                className="group mt-8 inline-flex items-center gap-2 font-semibold underline decoration-steel-line underline-offset-8 hover:decoration-steel-foreground"
+              >
+                See our capabilities
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+            <div className="divide-y divide-steel-line border-y border-steel-line">
+              {[
+                ["CNC machining", "Computer-controlled machining for accurate, repeatable parts."],
+                [
+                  "VMC machining",
+                  "Vertical machining for milled faces, pockets, bores and hole patterns.",
+                ],
+                [
+                  "Specialised components",
+                  "Parts and assemblies made around the machine they belong to.",
+                ],
+              ].map(([title, text]) => (
+                <div key={title} className="grid gap-2 py-7 md:grid-cols-2 md:gap-8">
+                  <h3 className="text-xl font-semibold">{title}</h3>
+                  <p className="leading-relaxed text-steel-muted">{text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden">
+        <Drawing className="absolute top-1/2 -left-72 hidden w-[42rem] -translate-y-1/2 opacity-50 lg:block" />
+        <div className="shell relative py-24 md:py-36 lg:pl-[36%]">
+          <h2 className="text-3xl leading-tight font-semibold md:text-5xl">
+            Quality starts with understanding the part.
+          </h2>
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            A component is only right when it does its job in the assembly. We pay attention to the
+            details that decide it: the features that locate, seal, align and move.
+          </p>
+          <Button asChild variant="outline" size="xl" className="mt-9">
+            <Link to="/quality">Our quality commitment</Link>
+          </Button>
+        </div>
+      </section>
+
+      <ContactCta />
+    </>
   );
 }
