@@ -9,14 +9,37 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+import { company, contact } from "../lib/company";
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.name,
+  description: company.positioning,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: contact.address,
+    addressLocality: "Ahmedabad",
+    addressCountry: "IN",
+  },
+  telephone: contact.phone?.split(/[;,]/).map((number) => number.trim()),
+  email: contact.email,
+  knowsAbout: [
+    "CNC machining",
+    "VMC machining",
+    "Precision engineering",
+    "Industrial machine components",
+    "Liquid filling machine components",
+    "Labeling machine components",
+  ],
+};
 
 function NotFoundComponent() {
   return (
@@ -43,9 +66,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -89,16 +109,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Advanced CNC and VMC machining solutions for specialised industrial applications.",
+          "CNC and VMC precision machining and specialised industrial machine components in Ahmedabad, India.",
       },
       { name: "author", content: "Krupal Engineering" },
       { property: "og:title", content: "Krupal Engineering" },
       {
         property: "og:description",
         content:
-          "Advanced CNC and VMC machining solutions for specialised industrial applications.",
+          "CNC and VMC precision machining and specialised industrial machine components in Ahmedabad, India.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Krupal Engineering" },
+      { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -126,6 +148,12 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+          }}
+        />
       </head>
       <body>
         {children}

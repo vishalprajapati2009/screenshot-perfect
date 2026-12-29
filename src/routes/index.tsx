@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 import { Drawing } from "@/components/site/drawing";
 import { ProductCard } from "@/components/site/product-card";
+import { PumpAssemblyScene } from "@/components/site/pump-assembly-scene";
 import { ContactCta, Loading, LoadError, NotFound } from "@/components/site/sections";
 import { Button } from "@/components/ui/button";
 import { catalogueQuery } from "@/lib/catalogue-queries";
@@ -11,7 +12,11 @@ import { company } from "@/lib/company";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => seo("Krupal Engineering | CNC and VMC Precision Machining", company.positioning),
+  head: () =>
+    seo(
+      "Krupal Engineering Ahmedabad | CNC and VMC Machining",
+      "CNC and VMC precision machining and specialised industrial machine components in Ahmedabad, India.",
+    ),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogueQuery),
   pendingComponent: Loading,
   errorComponent: LoadError,
@@ -28,7 +33,7 @@ function Home() {
     <>
       <section className="hero-section relative overflow-hidden bg-ink">
         <div className="hero-copy shell relative z-10 pt-8 pb-6 md:pt-16 md:pb-10 lg:flex lg:min-h-[32rem] lg:flex-col lg:justify-center lg:py-10">
-          <div className="hero-copy-content lg:max-w-[58%]">
+          <div className="hero-copy-content lg:max-w-[50%]">
             <p className="font-display text-base font-medium text-signal md:text-lg">
               {company.tagline}
             </p>
@@ -36,7 +41,7 @@ function Home() {
               Precision in Every Component.
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
-              {company.positioning}
+              {company.positioning} Based in Ahmedabad, India.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Button asChild size="xl">
@@ -48,11 +53,8 @@ function Home() {
             </div>
           </div>
         </div>
-        <div className="hero-art relative isolate flex h-52 items-center justify-center overflow-hidden sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[48%]">
-          <Drawing
-            animated
-            className="relative z-10 mx-auto w-52 max-w-none sm:w-80 lg:absolute lg:top-1/2 lg:left-1/2 lg:w-[min(32rem,42vw)] lg:-translate-x-1/2 lg:-translate-y-1/2"
-          />
+        <div className="hero-art relative isolate flex h-[min(22rem,80vw)] items-center justify-center overflow-hidden sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[48%]">
+          <PumpAssemblyScene className="relative z-10 mx-auto w-[min(23rem,96vw)] max-w-none sm:w-[min(36rem,48vw)] lg:absolute lg:top-1/2 lg:left-1/2 lg:w-[min(40rem,48vw)] lg:-translate-x-1/2 lg:-translate-y-1/2" />
         </div>
       </section>
 

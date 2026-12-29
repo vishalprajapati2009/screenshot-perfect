@@ -38,7 +38,20 @@ export function SiteFooter() {
               <div key={row.label}>
                 <dt className="sr-only">{row.label}</dt>
                 <dd className="break-words text-muted-foreground">
-                  {row.href ? (
+                  {row.actions ? (
+                    <div className="flex flex-col items-start gap-1">
+                      {row.actions.map((action) => (
+                        <a
+                          key={action.href}
+                          href={action.href}
+                          aria-label={`Call ${action.text}`}
+                          className={linkClass}
+                        >
+                          {action.text}
+                        </a>
+                      ))}
+                    </div>
+                  ) : row.href ? (
                     <a href={row.href} className={linkClass}>
                       {row.text}
                     </a>

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Drawing } from "@/components/site/drawing";
+import { MachineScene } from "@/components/site/machine-scene";
 import { ContactCta, PageHeader } from "@/components/site/sections";
 import { Button } from "@/components/ui/button";
 import { seo } from "@/lib/seo";
@@ -37,9 +37,7 @@ function About() {
         industrial applications.
       </PageHeader>
       <section className="shell grid items-center gap-10 py-12 md:py-16 lg:grid-cols-2 lg:gap-16">
-        <div className="overflow-hidden border border-border bg-ink">
-          <Drawing className="w-full translate-x-1/4 scale-125" />
-        </div>
+        <MachineScene />
         <div>
           <h2 className="text-3xl leading-tight font-semibold md:text-4xl">
             Parts that belong to working machines

@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import { ContactCta, Loading, LoadError, NotFound, PageHeader } from "@/components/site/sections";
+import { Button } from "@/components/ui/button";
 import { catalogueQuery } from "@/lib/catalogue-queries";
 import { seo } from "@/lib/seo";
 
@@ -101,12 +102,28 @@ function Capabilities() {
             <Turned />
           </div>
           <div>
+            <p className="mb-3 text-xs font-semibold tracking-[0.16em] text-signal uppercase">
+              Rotational features
+            </p>
             <h2 className="text-3xl font-semibold md:text-5xl">CNC machining</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               Programmed tool paths help keep a feature consistent from one part to the next. It
               suits components whose diameters, bores, shoulders and mating faces must work
               together.
             </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {["Diameters", "Bores", "Shoulders"].map((feature) => (
+                <li
+                  key={feature}
+                  className="border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground"
+                >
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <Button asChild variant="outline" size="lg" className="mt-6">
+              <Link to="/contact">Discuss a CNC component</Link>
+            </Button>
           </div>
         </section>
         <section className="grid items-center gap-8 py-12 md:py-16 lg:grid-cols-2 lg:gap-16">
@@ -114,11 +131,27 @@ function Capabilities() {
             <Milled />
           </div>
           <div>
+            <p className="mb-3 text-xs font-semibold tracking-[0.16em] text-signal uppercase">
+              Flat faces and features
+            </p>
             <h2 className="text-3xl font-semibold md:text-5xl">VMC machining</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               Vertical machining is used for flat faces, pockets, slots and hole patterns. It suits
               blocks, flanges, holders and support parts where position matters as much as size.
             </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {["Pockets", "Slots", "Hole patterns"].map((feature) => (
+                <li
+                  key={feature}
+                  className="border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground"
+                >
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <Button asChild variant="outline" size="lg" className="mt-6">
+              <Link to="/contact">Discuss a VMC component</Link>
+            </Button>
           </div>
         </section>
       </div>

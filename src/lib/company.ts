@@ -1,4 +1,4 @@
-/** Company details shown across the site. Set a value to replace its placeholder. */
+/** Company details shown across the site. */
 export const company = {
   name: "Krupal Engineering",
   tagline: "Precision Engineering. Advanced Manufacturing.",
@@ -69,6 +69,6 @@ export function contactRows(values: ContactValues): ContactRow[] {
           action: "Send an email",
         }
       : { label: "Email", text: "krupal.eng@gmail.com" },
-    { label: "Business hours", text: values.hours ?? "8 AM - 8 PM" },
+    ...(values.hours ? [{ label: "Business hours", text: values.hours }] : []),
   ];
 }

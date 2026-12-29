@@ -15,7 +15,7 @@ export const Route = createFileRoute("/quality")({
 const PRINCIPLES = [
   [
     "Clear requirements",
-    "Good parts begin with a clear brief. Drawings, samples and details of the application help define what matters most.",
+    "A drawing, sample and a few details about the machine help us agree on the features the part needs.",
   ],
   [
     "Attention to critical features",
@@ -38,7 +38,7 @@ function Quality() {
         Our commitment is to components that suit the drawing, the assembly and the work they are
         meant to do.
       </PageHeader>
-      <section className="shell grid gap-x-16 py-12 md:grid-cols-2 md:py-16">
+      <section className="shell grid gap-x-16 py-12 md:py-16 lg:grid-cols-2">
         {PRINCIPLES.map(([title, text]) => (
           <div key={title} className="border-t border-border py-6 md:py-7">
             <h2 className="text-2xl font-semibold md:text-3xl">{title}</h2>

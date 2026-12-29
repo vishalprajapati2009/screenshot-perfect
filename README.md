@@ -7,3 +7,4 @@ Catalogue website with a protected `/admin` area. Built with React, TypeScript, 
 - **Products, categories, photographs:** managed at `/admin`.
 - **Administrators:** sign in with Google; the address must be listed in the `admin_emails` table.
 - **Photographs:** stored in the private `product-images` bucket; only those of published products are served.
+- **SEO:** `/robots.txt` and `/sitemap.xml` are generated dynamically; the sitemap includes published products only.
