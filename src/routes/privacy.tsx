@@ -19,7 +19,7 @@ const SECTIONS: { title: string; content: ReactNode }[] = [
   {
     title: "Information you provide",
     content:
-      "The public website does not have visitor accounts. The contact-page enquiry form prepares an email draft in your mail app; the website does not send or store the form fields. If you choose to send the email, Krupal Engineering and your email provider receive the information you included so your enquiry can be answered.",
+      "The public website does not have visitor accounts or an enquiry form. If you call or email us, you choose what information to share; we use it to respond to your enquiry. Your phone or email provider may also process that communication.",
   },
   {
     title: "Information processed when you visit",
