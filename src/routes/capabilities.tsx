@@ -20,23 +20,70 @@ export const Route = createFileRoute("/capabilities")({
 });
 
 const Turned = () => (
-  <svg viewBox="0 0 480 300" fill="none" aria-hidden="true" className="w-full stroke-steel">
-    <path d="M70 80h90v-28h120v28h130v140H280v28H160v-28H70z" strokeWidth="2" />
-    <path d="M160 80v140M280 80v140M70 122h340M70 178h340" opacity=".45" />
-    <path d="M30 150h420" strokeDasharray="24 6 5 6" opacity=".6" />
-    <path d="M160 32h120M160 24v16M280 24v16" className="stroke-signal" strokeWidth="2" />
+  <svg
+    viewBox="0 0 480 300"
+    fill="none"
+    aria-hidden="true"
+    className="capability-drawing w-full stroke-steel"
+  >
+    <ellipse
+      cx="240"
+      cy="150"
+      rx="218"
+      ry="130"
+      className="capability-orbit"
+      strokeWidth="1"
+      strokeDasharray="2 12"
+      opacity=".3"
+    />
+    <path
+      d="M70 80h90v-28h120v28h130v140H280v28H160v-28H70z"
+      className="capability-outline"
+      strokeWidth="2"
+    />
+    <g className="capability-detail">
+      <path d="M160 80v140M280 80v140M70 122h340M70 178h340" opacity=".45" />
+    </g>
+    <path d="M30 150h420" className="capability-guide" strokeDasharray="24 6 5 6" opacity=".6" />
+    <path
+      d="M160 32h120M160 24v16M280 24v16"
+      className="capability-dimension stroke-signal"
+      strokeWidth="2"
+    />
   </svg>
 );
 const Milled = () => (
-  <svg viewBox="0 0 480 300" fill="none" aria-hidden="true" className="w-full stroke-steel">
-    <rect x="80" y="50" width="320" height="200" strokeWidth="2" />
-    <rect x="150" y="95" width="180" height="110" rx="24" strokeWidth="2" />
-    <rect x="162" y="107" width="156" height="86" rx="16" opacity=".45" />
-    {[110, 370].flatMap((x) =>
-      [80, 220].map((y) => <circle key={`${x}${y}`} cx={x} cy={y} r="13" strokeWidth="1.5" />),
-    )}
-    <circle cx="240" cy="150" r="26" strokeWidth="2" className="stroke-signal" />
-    <path d="M240 28v244M56 150h368" strokeDasharray="24 6 5 6" opacity=".6" />
+  <svg
+    viewBox="0 0 480 300"
+    fill="none"
+    aria-hidden="true"
+    className="capability-drawing w-full stroke-steel"
+  >
+    <ellipse
+      cx="240"
+      cy="150"
+      rx="218"
+      ry="130"
+      className="capability-orbit"
+      strokeWidth="1"
+      strokeDasharray="2 12"
+      opacity=".3"
+    />
+    <rect x="80" y="50" width="320" height="200" className="capability-outline" strokeWidth="2" />
+    <g className="capability-detail">
+      <rect x="150" y="95" width="180" height="110" rx="24" strokeWidth="2" />
+      <rect x="162" y="107" width="156" height="86" rx="16" opacity=".45" />
+      {[110, 370].flatMap((x) =>
+        [80, 220].map((y) => <circle key={`${x}${y}`} cx={x} cy={y} r="13" strokeWidth="1.5" />),
+      )}
+    </g>
+    <circle cx="240" cy="150" r="26" strokeWidth="2" className="stroke-signal capability-core" />
+    <path
+      d="M240 28v244M56 150h368"
+      className="capability-guide"
+      strokeDasharray="24 6 5 6"
+      opacity=".6"
+    />
   </svg>
 );
 
@@ -50,7 +97,7 @@ function Capabilities() {
       </PageHeader>
       <div className="shell divide-y divide-border">
         <section className="grid items-center gap-8 py-12 md:py-16 lg:grid-cols-2 lg:gap-16">
-          <div className="bg-ink p-4 md:p-8">
+          <div className="capability-scene bg-ink p-4 md:p-8">
             <Turned />
           </div>
           <div>
@@ -63,7 +110,7 @@ function Capabilities() {
           </div>
         </section>
         <section className="grid items-center gap-8 py-12 md:py-16 lg:grid-cols-2 lg:gap-16">
-          <div className="lg:order-2 bg-ink p-4 md:p-8">
+          <div className="capability-scene lg:order-2 bg-ink p-4 md:p-8">
             <Milled />
           </div>
           <div>

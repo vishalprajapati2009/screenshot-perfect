@@ -194,6 +194,73 @@
   animation-delay: 100ms;
 }
 
+.capability-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklch, var(--color-steel) 18%, transparent);
+  background-image:
+    radial-gradient(
+      ellipse at 50% 50%,
+      color-mix(in oklch, var(--color-signal) 13%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--color-steel) 7%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--color-steel) 7%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    auto,
+    2.5rem 2.5rem,
+    2.5rem 2.5rem;
+}
+
+.capability-scene::before,
+.capability-scene::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.capability-scene::before {
+  z-index: 0;
+  inset: 18% 28%;
+  border: 1px solid color-mix(in oklch, var(--color-signal) 18%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--color-signal) 22%, transparent),
+    transparent 70%
+  );
+  filter: blur(1rem);
+}
+
+.capability-scene::after {
+  z-index: 5;
+  inset-block: 0;
+  left: -28%;
+  width: 22%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--color-signal) 22%, transparent),
+    transparent
+  );
+  opacity: 0;
+  transform: skewX(-18deg);
+}
+
+.capability-drawing {
+  position: relative;
+  z-index: 10;
+}
+
 .hero-art::before {
   position: absolute;
   z-index: 0;
@@ -293,6 +360,60 @@
     hero-accent-glow 3s 2.1s ease-in-out infinite alternate;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .capability-scene::before {
+    animation: capability-aura 7s ease-in-out infinite alternate;
+  }
+
+  .capability-scene::after {
+    animation: capability-scan 8s 1.2s ease-in-out infinite;
+  }
+
+  .capability-orbit {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: capability-orbit 42s linear infinite;
+  }
+
+  .capability-outline {
+    stroke-dasharray: 1800;
+    stroke-dashoffset: 1800;
+    animation: capability-draw 2.6s 150ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .capability-detail {
+    opacity: 0.25;
+    animation: capability-detail-in 900ms 700ms ease-out both;
+  }
+
+  .capability-guide {
+    animation: capability-guide-drift 16s linear infinite;
+  }
+
+  .capability-dimension {
+    stroke-dasharray: 240;
+    stroke-dashoffset: 240;
+    animation: capability-draw 1.6s 500ms ease-out both;
+  }
+
+  .capability-core {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: capability-core-pulse 2.8s ease-in-out infinite alternate;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .capability-outline,
+    .capability-detail,
+    .capability-dimension {
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     #main > section,
@@ -327,6 +448,68 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes capability-aura {
+  from {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0.8;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes capability-scan {
+  0%,
+  10% {
+    left: -28%;
+    opacity: 0;
+  }
+  22%,
+  76% {
+    opacity: 0.8;
+  }
+  100% {
+    left: 108%;
+    opacity: 0;
+  }
+}
+
+@keyframes capability-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes capability-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes capability-detail-in {
+  to {
+    opacity: 0.8;
+  }
+}
+
+@keyframes capability-guide-drift {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes capability-core-pulse {
+  from {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.12);
   }
 }
 
