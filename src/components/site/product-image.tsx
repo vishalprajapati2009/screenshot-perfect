@@ -1,7 +1,15 @@
+import { useState } from "react";
+
 import { photoUrl, type Photo } from "@/lib/catalogue";
 import { cn } from "@/lib/utils";
 
-export function ImagePlaceholder({ compact = false }: { compact?: boolean }) {
+export function ImagePlaceholder({
+  compact = false,
+  message = "Product photo coming soon.",
+}: {
+  compact?: boolean;
+  message?: string;
+}) {
   return (
     <div className="relative flex size-full items-center justify-center overflow-hidden bg-plate">
       <svg
@@ -18,7 +26,7 @@ export function ImagePlaceholder({ compact = false }: { compact?: boolean }) {
       </svg>
       {!compact && (
         <p className="relative bg-plate px-3 py-1 text-center text-sm font-medium text-foreground">
-          Product image coming soon.
+          {message}
         </p>
       )}
     </div>
@@ -28,7 +36,13 @@ export function ImagePlaceholder({ compact = false }: { compact?: boolean }) {
 type Props = { photo: Photo | undefined; alt: string; priority?: boolean; className?: string };
 
 export function ProductImage({ photo, alt, priority = false, className }: Props) {
+  const [failedPhotoId, setFailedPhotoId] = useState<string | null>(null);
+
   if (!photo) return <ImagePlaceholder />;
+  if (failedPhotoId === photo.id) {
+    return <ImagePlaceholder message="Product photo unavailable." />;
+  }
+
   return (
     <img
       src={photoUrl(photo)}
@@ -37,6 +51,7 @@ export function ProductImage({ photo, alt, priority = false, className }: Props)
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       className={cn("size-full bg-plate object-contain", className)}
+      onError={() => setFailedPhotoId(photo.id)}
     />
   );
 }

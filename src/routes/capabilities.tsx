@@ -49,26 +49,26 @@ function Capabilities() {
         purpose of the component.
       </PageHeader>
       <div className="shell divide-y divide-border">
-        <section className="grid items-center gap-10 py-20 md:py-28 lg:grid-cols-2 lg:gap-24">
-          <div className="bg-ink p-6 md:p-12">
+        <section className="grid items-center gap-8 py-12 md:py-16 lg:grid-cols-2 lg:gap-16">
+          <div className="bg-ink p-4 md:p-8">
             <Turned />
           </div>
           <div>
             <h2 className="text-3xl font-semibold md:text-5xl">CNC machining</h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               Programmed tool paths help keep a feature consistent from one part to the next. It
               suits components whose diameters, bores, shoulders and mating faces must work
               together.
             </p>
           </div>
         </section>
-        <section className="grid items-center gap-10 py-20 md:py-28 lg:grid-cols-2 lg:gap-24">
-          <div className="lg:order-2 bg-ink p-6 md:p-12">
+        <section className="grid items-center gap-8 py-12 md:py-16 lg:grid-cols-2 lg:gap-16">
+          <div className="lg:order-2 bg-ink p-4 md:p-8">
             <Milled />
           </div>
           <div>
             <h2 className="text-3xl font-semibold md:text-5xl">VMC machining</h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               Vertical machining is used for flat faces, pockets, slots and hole patterns. It suits
               blocks, flanges, holders and support parts where position matters as much as size.
             </p>
@@ -76,20 +76,20 @@ function Capabilities() {
         </section>
       </div>
       <section className="bg-steel text-steel-foreground">
-        <div className="shell py-20 md:py-28">
+        <div className="shell py-12 md:py-16">
           <h2 className="max-w-2xl text-3xl leading-tight font-semibold md:text-5xl">
             Where our components are used
           </h2>
-          <ul className="mt-12 grid border-t border-l border-steel-line sm:grid-cols-2">
+          <ul className="mt-8 grid border-t border-l border-steel-line sm:grid-cols-2">
             {data.categories.map((category) => (
               <li key={category.id} className="border-r border-b border-steel-line">
                 <Link
                   to="/products"
                   search={{ category: category.slug }}
-                  className="group flex h-full flex-col p-7 transition-colors hover:bg-foreground md:p-10"
+                  className="group flex h-full flex-col p-5 transition-colors hover:bg-foreground md:p-7"
                 >
                   <h3 className="text-xl font-semibold md:text-2xl">{category.name}</h3>
-                  <p className="mt-3 mb-8 max-w-sm leading-relaxed text-steel-muted">
+                  <p className="mt-2 mb-5 max-w-sm leading-relaxed text-steel-muted">
                     {category.description}
                   </p>
                   <ArrowRight className="mt-auto size-5 transition-transform group-hover:translate-x-1" />

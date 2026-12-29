@@ -81,8 +81,8 @@ function ProductPage() {
 
   return (
     <>
-      <div className="shell pt-8 pb-20 md:pb-28">
-        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted-foreground md:mb-12">
+      <div className="shell pt-6 pb-12 md:pb-16">
+        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground md:mb-8">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
               <Link to="/products" className="hover:text-foreground">
@@ -103,25 +103,25 @@ function ProductPage() {
             )}
           </ol>
         </nav>
-        <article className="grid items-start gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+        <article className="grid items-start gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
           <Gallery key={product.id} product={product} />
           <div>
             <h1 className="text-3xl leading-tight font-semibold md:text-[2.75rem]">
               {product.name}
             </h1>
             {product.description && (
-              <p className="mt-6 text-lg leading-relaxed whitespace-pre-line text-muted-foreground">
+              <p className="mt-4 text-lg leading-relaxed whitespace-pre-line text-muted-foreground">
                 {product.description}
               </p>
             )}
             {product.specifications.length > 0 && (
-              <section className="mt-10">
+              <section className="mt-8">
                 <h2 className="text-lg font-semibold">Technical specifications</h2>
-                <dl className="mt-4 border-t border-border">
+                <dl className="mt-3 border-t border-border">
                   {product.specifications.map((spec) => (
                     <div
                       key={spec.id}
-                      className="grid grid-cols-[0.8fr_1fr] gap-6 border-b border-border py-4"
+                      className="grid grid-cols-[0.8fr_1fr] gap-6 border-b border-border py-3"
                     >
                       <dt className="text-muted-foreground">{spec.label}</dt>
                       <dd className="font-semibold break-words">{spec.value}</dd>
@@ -130,7 +130,7 @@ function ProductPage() {
                 </dl>
               </section>
             )}
-            <Button asChild size="xl" className="mt-10 w-full sm:w-auto">
+            <Button asChild size="xl" className="mt-8 w-full sm:w-auto">
               <Link to="/contact">Contact Us</Link>
             </Button>
           </div>
@@ -138,9 +138,9 @@ function ProductPage() {
       </div>
       {related.length > 0 && (
         <section className="border-t border-border bg-ink">
-          <div className="shell py-20">
+          <div className="shell py-12 md:py-16">
             <h2 className="text-3xl font-semibold">Related products</h2>
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
                 <li key={item.id}>
                   <ProductCard product={item} categoryName={category?.name ?? ""} />

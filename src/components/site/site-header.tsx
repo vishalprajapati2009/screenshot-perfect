@@ -20,7 +20,7 @@ export function SiteHeader() {
 
   return (
     <header
-      className="sticky top-0 z-40 border-b border-border bg-background"
+      className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-xl transition-colors duration-300"
       onKeyDown={(event) => event.key === "Escape" && close()}
     >
       <div className="shell flex h-20 items-center justify-between gap-6">
@@ -57,7 +57,7 @@ export function SiteHeader() {
         <nav
           id="mobile-menu"
           aria-label="Main"
-          className="absolute inset-x-0 top-full h-[calc(100dvh_-_5rem)] overflow-y-auto border-t border-border bg-background lg:hidden"
+          className="site-mobile-menu absolute inset-x-0 top-full h-[calc(100dvh_-_5rem)] overflow-y-auto border-t border-border bg-background lg:hidden"
         >
           <ul className="shell py-6">
             {[...NAV_LINKS, { to: "/contact", label: "Contact Us" } as const].map((link) => (
@@ -66,7 +66,7 @@ export function SiteHeader() {
                   to={link.to}
                   onClick={close}
                   activeOptions={{ exact: link.to === "/", includeSearch: false }}
-                  className="block py-5 font-display text-2xl font-medium data-[status=active]:text-signal"
+                  className="block py-4 font-display text-2xl font-medium data-[status=active]:text-signal"
                 >
                   {link.label}
                 </Link>

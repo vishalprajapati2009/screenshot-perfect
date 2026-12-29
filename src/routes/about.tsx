@@ -36,7 +36,7 @@ function About() {
         Krupal Engineering provides advanced CNC and VMC machining solutions for specialised
         industrial applications.
       </PageHeader>
-      <section className="shell grid items-center gap-14 py-20 md:py-28 lg:grid-cols-2 lg:gap-24">
+      <section className="shell grid items-center gap-10 py-12 md:py-16 lg:grid-cols-2 lg:gap-16">
         <div className="overflow-hidden border border-border bg-ink">
           <Drawing className="w-full translate-x-1/4 scale-125" />
         </div>
@@ -44,7 +44,7 @@ function About() {
           <h2 className="text-3xl leading-tight font-semibold md:text-4xl">
             Parts that belong to working machines
           </h2>
-          <div className="mt-7 space-y-5 text-lg leading-relaxed text-muted-foreground">
+          <div className="mt-5 space-y-4 text-lg leading-relaxed text-muted-foreground">
             <p>
               Our catalogue covers liquid filling pumps and nozzles, volume blocks and flanges,
               labeling machine assemblies, and other precision components.
@@ -54,17 +54,17 @@ function About() {
               application rather than the part alone.
             </p>
           </div>
-          <Button asChild size="xl" className="mt-9">
+          <Button asChild size="xl" className="mt-7">
             <Link to="/products">Explore Products</Link>
           </Button>
         </div>
       </section>
       <section className="bg-steel text-steel-foreground">
-        <div className="shell grid gap-12 py-20 md:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
+        <div className="shell grid gap-8 py-12 md:py-16 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <h2 className="text-3xl leading-tight font-semibold md:text-5xl">How we approach work</h2>
           <div className="divide-y divide-steel-line border-y border-steel-line">
             {APPROACH.map(([title, text]) => (
-              <div key={title} className="py-8">
+              <div key={title} className="py-6">
                 <h3 className="text-xl font-semibold">{title}</h3>
                 <p className="mt-3 max-w-xl leading-relaxed text-steel-muted">{text}</p>
               </div>

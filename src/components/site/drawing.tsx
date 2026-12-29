@@ -12,13 +12,21 @@ const ticks = Array.from({ length: 72 }, (_, i) => ({
   b: point(376, i * 5),
 }));
 
-export function Drawing({ className }: { className?: string }) {
+export function Drawing({
+  className,
+  animated = false,
+}: {
+  className?: string;
+  animated?: boolean;
+}) {
   const start = point(376, -78);
   const end = point(376, -14);
+  const sweepStart = point(376, -90);
+  const sweepEnd = point(376, -58);
   return (
     <svg viewBox="0 0 800 800" fill="none" aria-hidden="true" className={className}>
       <g className="stroke-steel" strokeWidth="1">
-        <g opacity="0.35">
+        <g className={animated ? "hero-drawing-orbit" : undefined} opacity="0.35">
           {ticks.map((t, i) => (
             <line key={i} x1={t.a.x} y1={t.a.y} x2={t.b.x} y2={t.b.y} />
           ))}
@@ -51,9 +59,22 @@ export function Drawing({ className }: { className?: string }) {
         <circle cx="400" cy="400" r="104" opacity="0.4" />
         <path d="M380 400h40M400 380v40" />
       </g>
+      {animated && (
+        <g className="hero-drawing-sweep">
+          <path
+            d={`M400 400L${sweepStart.x} ${sweepStart.y}A376 376 0 0 1 ${sweepEnd.x} ${sweepEnd.y}Z`}
+            className="fill-signal"
+          />
+          <path
+            d={`M400 400L${sweepStart.x} ${sweepStart.y}`}
+            className="stroke-signal"
+            strokeWidth="2"
+          />
+        </g>
+      )}
       <path
         d={`M${start.x} ${start.y}A376 376 0 0 1 ${end.x} ${end.y}`}
-        className="stroke-signal"
+        className={animated ? "stroke-signal hero-drawing-accent" : "stroke-signal"}
         strokeWidth="5"
       />
     </svg>

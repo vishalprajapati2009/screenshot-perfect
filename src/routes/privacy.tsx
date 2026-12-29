@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 
 import { PageHeader } from "@/components/site/sections";
 import { seo } from "@/lib/seo";
@@ -7,62 +8,109 @@ export const Route = createFileRoute("/privacy")({
   head: () =>
     seo(
       "Privacy Policy | Krupal Engineering",
-      "How the Krupal Engineering website handles information.",
+      "How the Krupal Engineering website handles visitor and administrator information.",
     ),
   component: Privacy,
 });
 
-const SECTIONS = [
-  [
-    "Information you give us",
-    "This website has no enquiry form or visitor accounts. If you choose to call or email us, we receive the information you share and use it to respond to you.",
-  ],
-  [
-    "Technical information",
-    "Like most websites, our hosting service may process technical details such as your IP address, browser type and the pages requested. This is needed to deliver the website and keep it secure.",
-  ],
-  [
-    "Browser storage",
-    "The public pages do not set advertising cookies. When an administrator signs in, the browser stores what is needed to keep them signed in.",
-  ],
-  [
-    "Administrator sign-in",
-    "Administrators sign in with an email address and password. We store their email address and account identifier to control access to the product catalogue.",
-  ],
-  [
-    "Other services",
-    "Fonts on this website are loaded from Google Fonts, which receives your browser’s request. If a Google Maps link is available and you open it, Google’s own privacy policy applies.",
-  ],
-  [
-    "Changes to this policy",
-    "We may update this page when the website or our practices change. The current version is always published here.",
-  ],
-] as const;
+const externalLinkClass = "text-signal underline underline-offset-4";
+
+const SECTIONS: { title: string; content: ReactNode }[] = [
+  {
+    title: "Information you provide",
+    content:
+      "The public website does not have visitor accounts or an enquiry form. If you call or email us, you choose what information to share; we use it to respond to your enquiry. Your phone or email provider may also process that communication.",
+  },
+  {
+    title: "Information processed when you visit",
+    content:
+      "Our hosting platform may process technical request details, such as your IP address, browser information, requested pages, timestamps and diagnostic or security logs, to deliver and protect the website. The website does not create a separate visitor profile.",
+  },
+  {
+    title: "Product catalogue and photographs",
+    content:
+      "The catalogue and published product photographs are served using Supabase. Public requests use signed-out access, so visitors can only receive content made public by the catalogue access rules. These requests may be processed by Supabase and the hosting platform as part of delivering the site.",
+  },
+  {
+    title: "Administrator sign-in",
+    content:
+      "Administrators sign in with an email address and password through Supabase Auth. Supabase handles authentication; the application uses the signed-in account details to check administrator access. The sign-in session is kept in browser storage so an administrator can stay signed in. Passwords are not stored in the product catalogue.",
+  },
+  {
+    title: "Cookies, storage and analytics",
+    content:
+      "The public pages do not use advertising or analytics tracking. They do not need a visitor sign-in. Browser storage is used for the administrator authentication session; signing out ends that session.",
+  },
+  {
+    title: "Third-party services",
+    content: (
+      <>
+        Google Fonts is loaded from Google, so your browser makes requests to Google to display site
+        fonts. The contact page can open Google Maps if you choose its map link. Supabase provides
+        the catalogue, photograph delivery and administrator authentication. These providers process
+        information under their own practices; see{" "}
+        <a
+          href="https://policies.google.com/privacy"
+          target="_blank"
+          rel="noreferrer"
+          className={externalLinkClass}
+        >
+          Google’s Privacy Policy
+        </a>{" "}
+        and{" "}
+        <a
+          href="https://supabase.com/privacy"
+          target="_blank"
+          rel="noreferrer"
+          className={externalLinkClass}
+        >
+          Supabase’s Privacy Policy
+        </a>
+        .
+      </>
+    ),
+  },
+  {
+    title: "Retention and questions",
+    content: (
+      <>
+        The website does not set a separate retention period for hosting logs or Supabase records;
+        those depend on the relevant service and project settings. For questions or requests about
+        information you have shared with us, contact Krupal Engineering using the details on our{" "}
+        <Link to="/contact" className={externalLinkClass}>
+          Contact Us
+        </Link>{" "}
+        page.
+      </>
+    ),
+  },
+];
 
 function Privacy() {
   return (
     <>
       <PageHeader title="Privacy Policy">
-        What this website collects, why it is needed, and how to ask us about it.
+        What information this website handles, why it is needed, and how to contact us with a
+        question.
       </PageHeader>
-      <div className="shell py-20 md:py-28">
-        <div className="max-w-3xl space-y-12">
-          {SECTIONS.map(([title, text]) => (
-            <section key={title}>
-              <h2 className="text-2xl font-semibold">{title}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{text}</p>
+      <div className="shell py-12 md:py-16">
+        <div className="max-w-3xl">
+          <p className="mb-8 text-sm text-muted-foreground">Last updated: December 29, 2026</p>
+          <div className="space-y-8">
+            {SECTIONS.map(({ title, content }) => (
+              <section key={title}>
+                <h2 className="text-2xl font-semibold">{title}</h2>
+                <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{content}</p>
+              </section>
+            ))}
+            <section>
+              <h2 className="text-2xl font-semibold">Policy updates</h2>
+              <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
+                We will update this page if the website’s information practices change. Please check
+                this page for the current version.
+              </p>
             </section>
-          ))}
-          <section>
-            <h2 className="text-2xl font-semibold">Questions</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              For questions about your information, use the details on our{" "}
-              <Link to="/contact" className="text-signal underline underline-offset-4">
-                Contact Us
-              </Link>{" "}
-              page.
-            </p>
-          </section>
+          </div>
         </div>
       </div>
     </>

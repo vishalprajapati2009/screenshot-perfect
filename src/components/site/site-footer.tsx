@@ -10,16 +10,16 @@ const linkClass = "text-muted-foreground transition-colors hover:text-foreground
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-ink">
-      <div className="shell grid gap-12 py-16 md:grid-cols-[1.4fr_0.7fr_1fr] lg:gap-20 lg:py-20">
+      <div className="shell grid gap-8 py-12 md:grid-cols-[1.4fr_0.7fr_1fr] lg:gap-16 lg:py-16">
         <div>
           <Logo />
-          <p className="mt-6 max-w-sm leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-sm leading-relaxed text-muted-foreground">
             {company.positioning}
           </p>
         </div>
         <nav aria-label="Footer">
           <h2 className="text-base font-semibold tracking-normal">Explore</h2>
-          <ul className="mt-5 space-y-3 text-sm">
+          <ul className="mt-4 space-y-2 text-sm">
             {NAV_LINKS.map((link) => (
               <li key={link.to}>
                 <Link to={link.to} className={linkClass}>
@@ -33,7 +33,7 @@ export function SiteFooter() {
           <h2 className="text-base font-semibold tracking-normal">
             <Link to="/contact">Contact</Link>
           </h2>
-          <dl className="mt-5 space-y-3 text-sm">
+          <dl className="mt-4 space-y-2 text-sm">
             {contactRows(contact).map((row) => (
               <div key={row.label}>
                 <dt className="sr-only">{row.label}</dt>

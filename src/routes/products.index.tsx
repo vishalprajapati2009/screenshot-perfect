@@ -60,14 +60,25 @@ function Products() {
 
   const products = filterProducts(data, { q, category });
   const names = new Map(data.categories.map((c) => [c.id, c.name]));
+  const counts = new Map(data.categories.map(({ id }) => [id, 0]));
+  data.products.forEach((product) => {
+    counts.set(product.category_id, (counts.get(product.category_id) ?? 0) + 1);
+  });
+  const filters = [
+    { id: "", slug: "", name: "All products", count: data.products.length },
+    ...data.categories.map((item) => ({
+      ...item,
+      count: counts.get(item.id) ?? 0,
+    })),
+  ];
 
   return (
     <>
       <PageHeader title="Products">
         Components and assemblies for filling, labeling and specialised industrial machines.
       </PageHeader>
-      <div className="shell grid gap-10 py-12 md:py-16 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-14">
-        <aside className="lg:sticky lg:top-32 lg:self-start">
+      <div className="shell grid gap-8 py-10 md:py-12 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
+        <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="relative">
             <Search
               aria-hidden="true"
@@ -97,35 +108,37 @@ function Products() {
           <div
             role="group"
             aria-label="Filter by category"
-            className="mt-6 flex flex-wrap gap-2 lg:flex-col lg:gap-0 lg:border-t lg:border-border"
+            className="mt-4 flex flex-wrap gap-2 lg:flex-col lg:gap-0 lg:border-t lg:border-border"
           >
-            {[{ id: "", slug: "", name: "All products" }, ...data.categories].map((item) => {
+            {filters.map((item) => {
               const active = item.slug === category;
               return (
                 <button
                   key={item.id}
                   type="button"
+                  aria-label={`${item.name}: ${item.count} products`}
                   aria-pressed={active}
                   onClick={() => update({ category: item.slug })}
                   className={cn(
-                    "min-h-11 cursor-pointer rounded-md border border-border px-4 py-2 text-left text-sm font-medium transition-colors lg:rounded-none lg:border-0 lg:border-b lg:px-0 lg:py-4",
+                    "flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-md border border-border px-4 py-2 text-left text-sm font-medium transition-colors lg:w-full lg:rounded-none lg:border-0 lg:border-b lg:px-0 lg:py-4",
                     active
                       ? "border-signal text-signal lg:border-border"
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  {item.name}
+                  <span>{item.name}</span>
+                  <span className="text-xs tabular-nums text-muted-foreground">{item.count}</span>
                 </button>
               );
             })}
           </div>
         </aside>
         <section aria-label="Product results">
-          <p role="status" className="mb-6 text-sm text-muted-foreground">
+          <p role="status" className="mb-4 text-sm text-muted-foreground">
             {products.length} {products.length === 1 ? "product" : "products"}
           </p>
           {products.length > 0 ? (
-            <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {products.map((product) => (
                 <li key={product.id}>
                   <ProductCard
@@ -136,7 +149,7 @@ function Products() {
               ))}
             </ul>
           ) : (
-            <div className="border border-border bg-card px-6 py-20 text-center">
+            <div className="border border-border bg-card px-6 py-12 text-center">
               <h2 className="text-2xl font-semibold">No matching products</h2>
               <p className="mt-3 text-muted-foreground">Try another word or view every category.</p>
               <Button
