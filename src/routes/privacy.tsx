@@ -27,7 +27,7 @@ const SECTIONS = [
   ],
   [
     "Administrator sign-in",
-    "Administrators sign in with a Google account. We store their name, email address and account identifier to control access to the product catalogue.",
+    "Administrators sign in with an email address and password. We store their email address and account identifier to control access to the product catalogue.",
   ],
   [
     "Other services",
