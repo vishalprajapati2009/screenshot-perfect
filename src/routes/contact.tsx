@@ -45,7 +45,22 @@ function Contact() {
                     {row.label}
                   </dt>
                   <dd className="mt-4 font-display text-lg leading-relaxed font-medium break-words whitespace-pre-line">
-                    {row.text}
+                    {row.actions ? (
+                      <div className="flex flex-col items-start gap-3 font-sans text-base font-semibold">
+                        {row.actions.map((action) => (
+                          <a
+                            key={action.href}
+                            href={action.href}
+                            aria-label={`Call ${action.text}`}
+                            className="text-signal hover:underline"
+                          >
+                            {action.text}
+                          </a>
+                        ))}
+                      </div>
+                    ) : (
+                      row.text
+                    )}
                     {row.href && (
                       <a
                         href={row.href}

@@ -54,4 +54,18 @@ describe("contact details", () => {
     expect(contactRows(none).some((row) => row.href)).toBe(false);
     expect(contactRows({ ...none, phone: "+00 (000) 11" })[1]?.href).toBe("tel:+0000011");
   });
+
+  it("adds a separate call link for each configured phone number", () => {
+    const phone = contactRows({
+      address: null,
+      phone: "9825763381, 7567836897",
+      email: null,
+      hours: null,
+    })[1];
+
+    expect(phone?.actions).toEqual([
+      { text: "9825763381", href: "tel:9825763381" },
+      { text: "7567836897", href: "tel:7567836897" },
+    ]);
+  });
 });

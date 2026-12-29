@@ -137,9 +137,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const isAdmin = useRouterState({
-    select: (state) => /^\/admin(\/|$)/.test(state.location.pathname),
-  });
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isAdmin = /^\/admin(\/|$)/.test(pathname);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -155,7 +154,7 @@ function RootComponent() {
             Skip to content
           </a>
           <SiteHeader />
-          <main id="main" className="flex-1">
+          <main key={pathname} id="main" className="site-route-transition flex-1">
             <Outlet />
           </main>
           <SiteFooter />

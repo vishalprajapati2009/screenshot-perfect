@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, Link, Outlet, useRouter } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 
 import { AccessDenied, SignIn } from "@/components/admin/sign-in";
@@ -33,6 +33,7 @@ function AdminLayout() {
   const { access } = Route.useRouteContext();
   const router = useRouter();
   const queryClient = useQueryClient();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
@@ -79,7 +80,7 @@ function AdminLayout() {
           </nav>
         </div>
       </header>
-      <main className="shell py-10 md:py-14">
+      <main key={pathname} className="site-route-transition shell py-10 md:py-14">
         <Outlet />
       </main>
     </div>

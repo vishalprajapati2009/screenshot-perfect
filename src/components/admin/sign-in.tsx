@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 function Panel({ children }: { children: ReactNode }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-ink p-5">
+    <main className="site-route-transition flex min-h-screen items-center justify-center bg-ink p-5">
       <div className="w-full max-w-md border border-border bg-card p-8 md:p-12">
         <Link to="/" aria-label="Krupal Engineering, home" className="inline-block">
           <Logo />
